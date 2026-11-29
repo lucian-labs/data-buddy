@@ -1,0 +1,35 @@
+# @dank-inc/data-buddy
+
+> A typed in-memory CRUD store for prototyping and mock APIs. Five methods over an array of records with ids.
+
+Interactive demo of @dank-inc/data-buddy, by Elijah Lucian (Lucian Labs). Written in TypeScript, licence MIT.
+
+## Install
+
+```sh
+npm i @dank-inc/data-buddy
+```
+
+## Example
+
+```ts
+import { DataBuddy } from '@dank-inc/data-buddy'
+
+type Take = { id: string | number; name: string; bars: number; sealed: boolean }
+
+const db = new DataBuddy<Take>(seed)
+
+db.get()                       // Take[] (a copy)
+db.getOne('tk-002')            // Take | null
+db.create({ name: 'new', bars: 4, sealed: false })  // Take, id generated
+db.update('tk-002', { bars: 12 })                   // Take | null
+db.delete('tk-003')                                 // boolean
+```
+
+## Links
+
+- [Live demo](https://data-buddy.lucianlabs.ca/): the interactive page this file sits beside
+- [README](https://github.com/lucian-labs/data-buddy/blob/main/README.md): full usage and API notes
+- [Source on GitHub](https://github.com/lucian-labs/data-buddy)
+- [@dank-inc/data-buddy on npm](https://www.npmjs.com/package/@dank-inc/data-buddy)
+- [All Lucian Labs packages](https://lucianlabs.ca/packages/)

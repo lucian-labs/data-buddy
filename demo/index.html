@@ -11,6 +11,47 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="https://ds.lucianlabs.ca/waveloop.css" />
     <script type="module" src="https://ds.lucianlabs.ca/waveloop.js"></script>
+    <link rel="canonical" href="https://data-buddy.lucianlabs.ca/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucian Labs" />
+    <meta property="og:title" content="data-buddy — @dank-inc/data-buddy" />
+    <meta property="og:description" content="Interactive demo of @dank-inc/data-buddy — a typed in-memory CRUD store for prototyping and mock APIs." />
+    <meta property="og:url" content="https://data-buddy.lucianlabs.ca/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="data-buddy — @dank-inc/data-buddy" />
+    <meta name="twitter:description" content="Interactive demo of @dank-inc/data-buddy — a typed in-memory CRUD store for prototyping and mock APIs." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "@dank-inc/data-buddy",
+  "description": "A typed in-memory CRUD store for prototyping and mock APIs. Five methods over an array of records with ids.",
+  "url": "https://data-buddy.lucianlabs.ca/",
+  "codeRepository": "https://github.com/lucian-labs/data-buddy",
+  "programmingLanguage": "TypeScript",
+  "keywords": [
+    "crud",
+    "in-memory",
+    "mock api",
+    "prototyping",
+    "store",
+    "typescript"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Elijah Lucian",
+    "url": "https://elijahlucian.ca"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/@dank-inc/data-buddy",
+    "https://github.com/lucian-labs/data-buddy"
+  ],
+  "license": "https://spdx.org/licenses/MIT.html"
+}
+    </script>
+    <!-- The static block below is for readers without JavaScript; the wl-demo shell replaces it. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js .wl-static { display: none; }</style>
   </head>
   <body>
     <wl-demo
@@ -22,6 +63,27 @@
     >
       <div id="app"></div>
     </wl-demo>
+    <main class="wl-static">
+      <h1>data buddy</h1>
+      <p>A typed in-memory CRUD store for prototyping and mock APIs. Five methods over an array of records with ids.</p>
+      <pre><code>npm i @dank-inc/data-buddy</code></pre>
+      <pre><code>import { DataBuddy } from '@dank-inc/data-buddy'
+
+type Take = { id: string | number; name: string; bars: number; sealed: boolean }
+
+const db = new DataBuddy&lt;Take&gt;(seed)
+
+db.get()                       // Take[] (a copy)
+db.getOne('tk-002')            // Take | null
+db.create({ name: 'new', bars: 4, sealed: false })  // Take, id generated
+db.update('tk-002', { bars: 12 })                   // Take | null
+db.delete('tk-003')                                 // boolean</code></pre>
+      <p>
+        <a href="https://www.npmjs.com/package/@dank-inc/data-buddy">@dank-inc/data-buddy on npm</a> ·
+        <a href="https://github.com/lucian-labs/data-buddy">source on GitHub</a> ·
+        <a href="https://lucianlabs.ca/packages/">all packages</a>
+      </p>
+    </main>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
